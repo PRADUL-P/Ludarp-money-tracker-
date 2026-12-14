@@ -1,124 +1,131 @@
-# 📊 LUDARP Money Tracker — Version 6.1.7 (Stable Release)
+<div align="center">
 
-[![v6.1.7 Release](https://img.shields.io/badge/Release-v6.1.7_Stable-10b981?style=for-the-badge&logo=rocket)](https://github.com/PRADUL-P/Ludarp-money-tracker-)
-[![Offline First](https://img.shields.io/badge/PWA-Technologically_Offline-38bdf8?style=for-the-badge&logo=pwa)](https://github.com/PRADUL-P/Ludarp-money-tracker-)
-[![Privacy Protected](https://img.shields.io/badge/Privacy-100%25_On_Device-34d399?style=for-the-badge&logo=shield)](https://github.com/PRADUL-P/Ludarp-money-tracker-)
+<img src="logo.png" alt="LUDARP Money Tracker Logo" width="110" />
 
-> **The ultimate personal financial operating system.** 
-> LUDARP is a professional-grade, privacy-first financial companion. Every byte of your data stays on your device—no cloud prying, no ads, just pure management.
+# LUDARP Money Tracker
 
----
+**Your Local-First Personal Finance & Expense Operating System**
 
-## 🚀 Live Application
+[![Version](https://img.shields.io/badge/Release-v6.2.1_Stable-10b981?style=for-the-badge&logo=rocket&logoColor=white)](https://github.com/PRADUL-P/Ludarp-money-tracker-)
+[![PWA Ready](https://img.shields.io/badge/PWA-Offline_Ready-38bdf8?style=for-the-badge&logo=pwa&logoColor=white)](https://pradul-p.github.io/Ludarp-money-tracker-/)
+[![Local First](https://img.shields.io/badge/Storage-Local_First-6366f1?style=for-the-badge&logo=databricks&logoColor=white)](#-privacy--data-ownership)
+[![Zero Backend](https://img.shields.io/badge/Stack-Vanilla_JS_%2B_PWA-f59e0b?style=for-the-badge&logo=javascript&logoColor=white)](#-architecture)
 
-👉 [https://pradul-p.github.io/Ludarp-money-tracker-/](https://pradul-p.github.io/Ludarp-money-tracker-/)
+### 👉 [Launch Live App](https://pradul-p.github.io/Ludarp-money-tracker-/) · [User Manual](USER_MANUAL.md) · [Report a Bug](https://github.com/PRADUL-P/Ludarp-money-tracker-/issues)
 
----
-
-## ✨ New v6.1.7 Stable Enhancements
-*   🛠️ **Custom payment sub-type ReferenceError Fix**: Resolved the `ReferenceError` crash when adding a custom UPI, card, or bank account name in the transaction form.
-*   📊 **Summary Export Button Fix**: Bound the Summary screen backup button to trigger a full JSON backup via `exportAllJSON()`, replacing the non-existent modal call.
-*   📥 **Robust CSV Parser**: Implemented a custom state-machine CSV line splitter to correctly handle double quotes, empty fields, and commas in descriptions, resolving imported data shifting and corruption.
-*   📅 **Excel & CSV Date Normalizer**: Created a comprehensive date normalization helper to map Excel serial numbers (since epoch 1899-12-30) and various localized text formats (e.g. `DD/MM/YYYY`) into standard `YYYY-MM-DD` ISO dates.
-*   🔍 **Dues Search Focus Preservation**: Corrected focus and selection cursor loss when filtering dues by capturing the active input before redraw and restoring it after `root.innerHTML` render.
-*   📱 **Diagonal Scroll & Gestures Swipe Protection**: Added vertical coordinate tracking to suppress global navigation swipes when scrolling vertically, and disabled swipes originating inside dues list cards to prevent Tinder settle/share gestures from switching tabs.
-*   🏦 **Sub-tab State & Button Alignment**: Linked CSS classes and active HSL background styles to Accounts sub-tab headers, preventing tab visual desynchronization when navigating back to Finance.
-*   🧪 **Privacy Curtain & Lab Export fixes**: Added a dedicated card for Privacy Curtain to the LUDARP Lab Hub dashboard and integrated a "Save Settings" button inside the privacy settings subview. Fixed the App Lab export pattern to prevent reassigning `window.MT.lab` and losing the save listener.
-*   🎬 **Cinematic Scroll selectors update**: Re-targeted scroll depth blur CSS transitions and JS query selectors to use `.entry` instead of `.entry-card` (matching the transaction list DOM class).
-*   📅 **Keep Selected Date on Entry**: Modified the transaction form submission to preserve the currently selected date rather than resetting it to today's date, enabling faster batch logging of previous day entries.
-*   📊 **Accurate Income reporting**: Upgraded monthly analytics to exclude initial `i_owe` linked dues from earned income calculation, ensuring reports reflect exact revenue metrics.
-*   🔌 **Google Sheets Sync URL & Open Shortcut**: Added an input field for the private Google Sheets Spreadsheet URL and a dedicated "🟢 Open Google Sheet" button to settings, allowing users to launch their sync target sheet directly.
-
-## ✨ New v6.1.6 Stable Enhancements
-*   🔄 **Smart Sync Resume & Deduplication**: Added intelligent synced-state tracking using local indices. If a bulk sync is stopped/paused halfway, you can seamlessly **Resume** and upload *only* the remaining unsynced entries, or **Force Sync All** from the first. Completely prevents duplicates!
-*   🏦 **Dedicated Bank Account Column**: Upgraded Google Sheets integration with a new 13-column layout that syncs the exact mapped bank name (e.g. SBI, HDFC, or Cash) next to the payment app/type.
-*   🛡️ **Double Self-Healing Columns**: Upgraded the Apps Script to automatically insert BOTH missing "Account" and "Bank" columns in existing sheets without data loss.
-*   🚀 **One-Time Upgrade Release Notes popup**: Integrated a premium, one-time popup that displays key new features and celebrates updates with dynamic confetti!
-*   🏷️ **Dynamic version synchronization**: Standardized index.html version parameters and global configurations to update all version displays dynamically.
-*   🏦 **Real-time Finance Dropdowns**: Fixed a synchronization issue where newly added bank accounts in Settings were not dynamically populated in the Finance/Accounts initial balance selector until page refresh.
-*   💳 **Card Balance mapping fix**: Corrected card transaction bank account mapping in `accounts.js` balance calculation, ensuring card purchases now perfectly update mapped bank ledger balances in real-time.
-*   📊 **Google Sheets Template integration**: Embedded a pre-configured Google Sheets template directly in the in-app setup guide with a helpful warning note to copy before setup.
-*   🔄 **True Bi-directional Deletion Sync**: Completely fixed Google Sheets deletion sync by resolving a local storage URL lookup bug. 
-*   ⚡ **Prevent Duplicate Records**: Corrected state unticking event-propagation so checking/unchecking split bills dynamically deletes and adds rows in Google Sheets in real-time, preventing double entries.
-*   📱 **Responsive Mobile FAB**: Rebuilt the middle "Entry" icon with improved touch-hit areas and capture-phase delegation for 100% reliability on mobile.
-*   ⏰ **Time Visibility**: Transactions now display entry time in both the Home and Summary views for better precision.
-*   🔄 **True Hard Refresh**: The "Update" button now forcefully clears Service Worker caches and unregisters old workers to ensure immediate updates.
-*   🧪 **Lab Accessibility**: Added "Lab Features" directly to the main menu for faster navigation to experimental tools.
-*   📅 **Subscription Sync**: Improved the Finance tab switching logic to ensure Subscription data renders correctly upon opening.
+</div>
 
 ---
 
-## 💎 Major v6.0 Official Release Features
-*   🧪 **LUDARP Lab (Full Access)**: Advanced analytical hub with:
-    *   *What-If Simulator*: Predict future net worth by testing hypothetical spending cuts.
-    *   *Cash Flow Map*: Highly visual mapping of money movement (Rolling 30-Day View).
-    *   *LUDARP Wrapped*: Animated, cinematic year-in-review financial presentation.
-*   🛡️ **Navigation v2 Engine**: 100% stable capture-phase event delegation. No more broken tabs or hidden menus.
-*   ⏪ **Global Undo Time-Machine**: A master log to instantly roll back accidental database changes.
-*   ✨ **Premium PWA Experience**: Direct "One-Click" install shortcuts and App Status tracking.
-*   💰 **Salary & Splitwise Framework**: Preliminary logic added for automated salary routing and bill splitting.
-*   🔄 **Smart Refresh System**: Manual "Check for Updates" button to ensure you always have the latest code.
+## ✨ Why LUDARP Money Tracker?
+
+LUDARP Money Tracker is a fast, installable **Progressive Web App (PWA)** designed for everyday expense tracking, multi-account balance management, split bills, petrol/mileage logs, and visual spending analysis—without requiring logins or mandatory cloud accounts.
+
+> **Privacy First:** Financial records are stored locally by default. Optional Google Sheets synchronization can be enabled by the user.
 
 ---
 
-## 🚀 Major v5.9 Titanium+ Release
-*   🎯 **Goals & Savings Planner**: Fixed progress bar rendering and UI sync issues for custom savings goals.
-*   ✨ **Safe-to-Spend Calculator**: Updated widget logic to correctly calculate surplus after reserved goals.
-*   ⚙️ **Streamlined UI Settings**: Consolidated Payments & Recurring tab directly into General Settings.
+## 🚀 Core Features
+
+| Area | What It Does |
+| :--- | :--- |
+| 🏠 **Smart Entry & Live Calculator** | Fast Income, Expense, and Self-Transfer logging with sticky payment defaults, voice/SMS parsing, fuel/mileage logs, and a built-in **dual-display calculator** (`5 + 6 = 11`) with keyboard shortcuts. |
+| 📊 **Analysis & Insights** | True Balance (Net Worth), Safe-to-Spend estimator, Category Pie & Monthly Trend charts, Spending Heatmap, milestones, search/filtering, and WhatsApp/PDF/Excel/CSV reports. |
+| 🏦 **Finance & Carry-Forward Accounts** | Tracks **Cash, Bank Accounts, and Credit Cards** with automatic month-to-month closing balance carry-forward, per-bank running ledgers, and non-expense Self-Transfers. |
+| 🤝 **Split Bills & Dues Tracker** | Split expenses equally or by custom amounts with strict bill-total validation, linked Due IDs, settlement status preservation, and swipe gestures on mobile. |
+| ☁️ **Optional Google Sheets Sync** | Real-time create, in-place row update, and delete sync to your own Google Sheet—plus an offline pending queue that auto-syncs when you reconnect. |
+| 🧪 **LUDARP Lab** | Experimental financial tools including **What-If Simulator**, **Cash Flow Map**, **Privacy Curtain**, and **LUDARP Wrapped**. |
+| 🛡️ **Backup, Lock & Undo** | Full JSON/CSV/Excel/PDF exports, storage quota protection, App Lock, Zen Mode privacy blur, and a Global Undo Time-Machine. |
 
 ---
 
-## 🔥 Legacy v5.0 Titanium Upgrades
+## 🆕 What's New in v6.2.1
 
-*   🧾 **100% Offline OCR Scanner**: WebAssembly AI instantly reads your physical receipts to extract total amounts automatically.
-*   👁️ **Liquid Wave Zen Mode**: Double-tap anywhere on the screen to blur all sensitive numbers into an unreadable liquid wave.
-*   🎬 **Cinematic Depth-of-Field**: Highly performant CSS `blur` filters automatically adjust focus on active history transactions as you scroll.
-*   👆 **"Tinder" Swipe-to-Settle**: Touch and swipe dues left to immediately mark them settled, or swipe right to draft a WhatsApp reminder.
-*   📱 **Apple Wallet Gyro Cards**: Premium 3D-tilt physics applied to your Net Worth hero cards using the device compass/gyroscope.
-*   📡 **P2P Offline Data Beam**: Pair your phone and laptop natively, and synchronize local storage arrays using an animated QR Sequence.
+* 🧮 **Upgraded Mini Calculator**: Removed GST clutter and added a live dual-line expression display (shows `5 + 6` as you type), backspace (`⌫`), `%`, `00`, division-by-zero protection, and full keyboard support.
+* 💰 **True Balance Carry-Forward**: Closing balances automatically carry forward into the next month without double-counting opening balances.
+* ☁️ **Google Sheets Edit & Offline Queue**: Editing an existing transaction updates its row in-place in Google Sheets instead of creating duplicates, with automatic retry when back online.
+* 🤝 **Reliable Split Editing**: Preserves existing `dueId` links and `Settled` status when editing split bills, cleans up removed participants, and enforces strict bill-total validation.
+* 📊 **Analysis Navigation**: Renamed the Summary tab to **Analysis** across the top bar, floating mobile dock, and slide-out menu.
+* 🔒 **Storage & Security Hardening**: Added `QuotaExceededError` save warnings, HTML escaping for user-generated fields, and accurate privacy notices.
 
----
+<details>
+<summary>📜 <strong>Previous Release Highlights (v5.0 – v6.1.7)</strong></summary>
 
-## 🛡️ Core Philosophy
+* **v6.1.7**: Robust state-machine CSV parser, Excel/CSV date normalizer, dues search focus preservation, diagonal swipe protection, and Google Sheets quick-open shortcut.
+* **v6.1.6**: Smart sync resume & deduplication, 13-column self-healing Google Sheets script with dedicated Bank & Account columns, and mobile FAB responsiveness.
+* **v6.0**: LUDARP Lab (What-If Simulator, Cash Flow Map, LUDARP Wrapped), capture-phase Navigation v2 engine, and Global Undo Time-Machine.
+* **v5.0 – v5.9**: Goals & Savings Planner, Safe-to-Spend widget, Offline WebAssembly OCR receipt scanner, Liquid Wave Zen Mode, Gyro 3D cards, and P2P QR Data Beam.
 
-> Your data belongs to you — not to servers.
-
-- **100% Local Storage**: Everything stays in your browser's IndexedDB/LocalStorage.
-- **No Login Required**: Start tracking immediately—no tracking, no ads.
-- **Offline First**: Works completely offline.
-- **Optional Cloud Sync**: Connect your private Google Sheets for cross-device sync.
-- **Encrypted Backups**: Export manual JSON backups for peace of mind.
+</details>
 
 ---
 
-## 🧭 App Structure
+## 🧭 App Navigation
 
-- ➕ **Entry** – Add and manage transactions  
-- 📊 **Summary** – Analytics and reports  
-- 🤝 **Dues** – Track money you owe or are owed  
-- 🏦 **Finance** – Manage bank accounts and balances  
-- 🧪 **Lab** – Experimental analytics & Wrapped  
-- ⚙️ **Settings** – Full customization  
-
----
-
-## 👨‍💻 Author
-**Pradul P**  
-*Civil Engineer | Developer*  
-
-Built with ❤️ for a better financial future.  
-*Need custom updates? Reach out on [WhatsApp](https://wa.me/919497766902)*
+| Tab | Purpose |
+| :--- | :--- |
+| 🏠 **Entry** | Log transactions, transfers, fuel refills, voice/text entries, and split bills |
+| 📊 **Analysis** | View Net Worth, charts, heatmaps, transaction history, search, and exports |
+| 🏦 **Finance** | Manage account opening balances, bank ledgers, budgets, goals, and recurring items |
+| 🤝 **Dues** | Track money owed to you or by you, settle splits, and send reminders |
+| 🧪 **Lab** | Explore What-If simulations, Cash Flow visuals, Privacy Curtain, and Wrapped |
+| ⚙️ **Settings** | Customize categories, accounts, themes, App Lock, backups, and Google Sheets sync |
 
 ---
 
-## ⭐ Support
-If you like this project:
-- Give it a star ⭐ on GitHub  
-- Share it with others  
-- Use it daily to master your money  
+## 🛡️ Privacy & Data Ownership
+
+* **Local-First Storage**: Your transactions, accounts, budgets, dues, goals, and settings are stored locally in your browser (`localStorage`).
+* **No Mandatory Accounts**: Start tracking immediately with zero sign-up.
+* **Optional Sync**: Enable Google Sheets synchronization only if and when you paste your own Apps Script Web App URL.
+* **Portable Exports**: Export your full database anytime in **JSON**, **CSV**, **Excel (`.xlsx`)**, or **PDF** formats.
 
 ---
 
-## 🏁 Final Note
+## 🧩 Architecture
 
-This is not just a tracker — it is your personal financial operating system.
+LUDARP Money Tracker uses a lightweight, framework-free modular Vanilla JavaScript architecture (`index.html`, `style.css`, `sw.js`, and modular scripts in `js/`):
+
+```text
+├── index.html             # App shell, views, modals & floating navigation
+├── style.css              # Responsive theme & mobile-safe layout
+├── sw.js                  # Service Worker for offline PWA caching
+├── manifest.webmanifest   # PWA install metadata
+└── js/
+    ├── db.js              # LocalStorage persistence, defaults & HTML escaping
+    ├── entry.js           # Transaction creation, editing, splits & dues linking
+    ├── calc.js            # Dual-display mini calculator & keyboard shortcuts
+    ├── accounts.js        # Carry-forward balances, ledgers & transfers
+    ├── summary.js         # Analysis view, charts, history & Net Worth
+    ├── dues.js            # Dues tracking & settlement workflows
+    ├── budget.js          # Category budgets & alerts
+    ├── recurring.js       # Recurring payments & subscriptions
+    ├── goals.js           # Savings goals & Safe-to-Spend integration
+    ├── gsheets.js         # Optional Google Sheets sync & offline queue
+    ├── exporter.js        # JSON/CSV/Excel backup & restore
+    └── ...                # Lab, Voice, OCR Parser, Security, PDF & PWA modules
+```
+
+---
+
+## ⚡ Running Locally
+
+Because LUDARP is pure HTML, CSS, and JavaScript, no build step is required:
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/PRADUL-P/Ludarp-money-tracker-.git
+   ```
+2. Open the folder with any static server (e.g. VS Code **Live Server**, `npx serve`, or `python -m http.server`).
+   > Serving over `http://localhost` or HTTPS enables Service Worker offline caching and WebAssembly OCR.
+
+---
+
+## 👨‍💻 Author & Support
+
+**Pradul P** — *Civil Engineer & Developer*
+
+* 🌐 Live App: [https://pradul-p.github.io/Ludarp-money-tracker-/](https://pradul-p.github.io/Ludarp-money-tracker-/)
+* 💬 Contact: [WhatsApp](https://wa.me/919497766902)
+
+If you find LUDARP Money Tracker useful, consider giving the repository a ⭐ on GitHub!
